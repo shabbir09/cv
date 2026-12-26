@@ -66,6 +66,9 @@ jobs:
           cp dist/Shabbir_Ahmed_Founder_CV.pdf dist/Shabbir_Ahmed_Academic_CV.pdf dist/qr_linkedin.png publish/
           cp staging-premium/Shabbir_Ahmed_Founder_CV_premium.pdf staging-premium/Shabbir_Ahmed_Academic_CV_premium.pdf publish/
           echo "shabbir.cv" > publish/CNAME
+          mkdir -p publish/academic publish/updated
+          sed -e 's|\./assets/|../assets/|g' -e 's|<title>Shabbir Ahmed — Founder CV</title>|<title>Shabbir Ahmed — Academic CV</title>|' publish/index.html > publish/academic/index.html
+          printf '<!doctype html><meta charset="utf-8"><title>Shabbir Ahmed — CV</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="https://shabbir.cv/"><a href="/">shabbir.cv</a>' > publish/updated/index.html
           ls -la publish/
       - name: Publish to GitHub Pages
         uses: actions/upload-pages-artifact@v3
