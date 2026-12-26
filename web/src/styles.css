@@ -392,6 +392,21 @@ body.print-body {
   gap: 10px;
   margin-bottom: 40px;
 }
+.version-switch {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 2px;
+}
+.pdf-pair {
+  display: inline-flex;
+  gap: 6px;
+}
+.dl-btn-quiet {
+  padding-left: 12px;
+  padding-right: 12px;
+}
 .dl-btn {
   font-size: 13px;
   font-weight: 500;

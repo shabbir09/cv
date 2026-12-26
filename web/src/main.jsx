@@ -16,13 +16,17 @@ import './styles.css';
 /* Routes:
    ?print=1          → Founder print sheets (PDF source)
    ?print=academic   → Academic print sheets (PDF source)
-   ?variant=academic → Academic screen page
+   /academic/        → Academic screen page (clean URL)
+   ?variant=academic → Academic screen page (legacy)
    (default)         → Founder screen page
 */
 const params = new URLSearchParams(window.location.search);
 const printVal = params.get('print');
 const isPrint = printVal !== null;
-const isAcademic = printVal === 'academic' || params.get('variant') === 'academic';
+const isAcademic =
+  printVal === 'academic' ||
+  params.get('variant') === 'academic' ||
+  window.location.pathname.includes('/academic');
 if (isPrint) document.body.classList.add('print-body');
 
 const tree = isPrint

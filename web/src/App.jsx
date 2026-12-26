@@ -172,17 +172,37 @@ const PDF_LINKS = [
 ];
 
 export function Downloads({ primary, scholar = false }) {
+  /* Works from / (Founder), /academic/ (Academic) and the github.io/cv
+     mirror: PDFs and the sibling page sit one level up from /academic/. */
+  const base = window.location.pathname.includes('/academic') ? '../' : './';
+  const current = scholar ? 'academic' : 'founder';
   return (
-    <nav className={scholar ? 'dl-bar scholar' : 'dl-bar'} aria-label="Download this CV as PDF">
-      {PDF_LINKS.map((l) => (
-        <a
-          key={l.key}
-          className={l.key === primary ? 'dl-btn dl-btn-primary' : 'dl-btn'}
-          href={`./${l.file}`}
-          download
-        >
-          {l.label}
+    <nav className={scholar ? 'dl-bar scholar' : 'dl-bar'} aria-label="CV versions and PDF files">
+      <div className="version-switch" role="group" aria-label="Web version">
+        <a className={current === 'founder' ? 'dl-btn dl-btn-primary' : 'dl-btn'} href={base}>
+          Founder CV · Web
         </a>
+        <a
+          className={current === 'academic' ? 'dl-btn dl-btn-primary' : 'dl-btn'}
+          href={`${base}academic/`}
+        >
+          Academic CV · Web
+        </a>
+      </div>
+      {PDF_LINKS.map((l) => (
+        <span key={l.key} className="pdf-pair">
+          <a
+            className={l.key === primary ? 'dl-btn dl-btn-primary' : 'dl-btn'}
+            href={`${base}${l.file}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {l.label} · View
+          </a>
+          <a className="dl-btn dl-btn-quiet" href={`${base}${l.file}`} download aria-label={`Download ${l.label}`}>
+            ↓
+          </a>
+        </span>
       ))}
     </nav>
   );
@@ -230,7 +250,7 @@ function PrintHeader() {
 function PrintFooter({ n }) {
   return (
     <footer className="p-footer">
-      {P.name} · Founder CV · Page {n} / 2 · Current version at shabbir09.github.io/cv
+      {P.name} · Founder CV · Page {n} / 2 · Current version at shabbir.cv
     </footer>
   );
 }
@@ -328,7 +348,7 @@ export function ScreenApp() {
 
       <footer className="screen-footer">
         <div className="screen-footer-inner">
-          {P.name} · Founder CV · Current version at shabbir09.github.io/cv
+          {P.name} · Founder CV · Current version at shabbir.cv
         </div>
       </footer>
     </div>

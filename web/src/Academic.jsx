@@ -50,7 +50,7 @@ function AHeader() {
 function AFooter({ n }) {
   return (
     <footer className="p-footer a-footer">
-      {P.name} · Academic CV · Page {n} / {TOTAL_PAGES} · Current version at shabbir09.github.io/cv
+      {P.name} · Academic CV · Page {n} / {TOTAL_PAGES} · Current version at shabbir.cv/academic
     </footer>
   );
 }
@@ -240,7 +240,7 @@ export function ScreenAcademic() {
       </main>
       <footer className="a-screen-footer">
         <div className="a-screen-footer-inner">
-          {P.name} · Academic CV · Current version at shabbir09.github.io/cv
+          {P.name} · Academic CV · Current version at shabbir.cv/academic
         </div>
       </footer>
     </div>
