@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead Rescue Live Simulator — LeadInFlash demo</title>
+<style>
+:root{--bg:#0b0f17;--panel:#121a28;--panel2:#0f1622;--line:#23314a;--ink:#eef3fb;--mut:#9db0c9;--acc:#ffb020;--acc2:#2dd4bf;--bad:#fb7185;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#1d2c47 0,transparent 60%),var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}
+.badge{display:inline-block;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--acc);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.02;margin:14px 0 10px;max-width:780px}h1 em{color:var(--acc);font-style:normal}
+.sub{color:var(--mut);font-size:17px;max-width:720px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:26px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:20px}
+h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.trades{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#162238;color:var(--ink);padding:10px 14px}
+button:hover{border-color:var(--acc)}button.sel{background:var(--acc);color:#1a1200;border-color:var(--acc);font-weight:700}
+.big{width:100%;background:var(--acc);color:#1a1200;font-weight:800;font-size:17px;padding:15px;border:none}
+.big:disabled{opacity:.45;cursor:default}
+.phone{max-width:400px;margin:auto;background:#05080e;border:1px solid var(--line);border-radius:34px;padding:16px;min-height:520px;display:flex;flex-direction:column}
+.notch{width:110px;height:5px;background:#26334d;border-radius:99px;margin:0 auto 14px}
+.call{text-align:center;padding:18px 8px}.call .ava{width:74px;height:74px;border-radius:50%;background:#1e2c46;display:grid;place-items:center;font-size:32px;margin:auto}
+.call b{display:block;font-size:20px;margin-top:10px}.call span{color:var(--mut);font-size:14px}
+.missed{color:var(--bad);font-weight:700}
+.chat{display:flex;flex-direction:column;gap:9px;flex:1}
+.msg{max-width:86%;padding:11px 13px;border-radius:16px;line-height:1.45;font-size:15px;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.them{background:#1c2a42;align-self:flex-start;border-bottom-left-radius:4px}
+.us{background:#0f766e;align-self:flex-end;border-bottom-right-radius:4px}
+.sys{align-self:center;color:var(--mut);font-size:12px;text-align:center}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.choices button{flex:1;min-width:140px}
+.log{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.9;color:var(--mut);min-height:150px}
+.log b{color:var(--acc2);font-weight:600}.log .t{color:#5f7594}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.kpi{background:#0d1523;border:1px solid var(--line);border-radius:14px;padding:13px}.kpi b{font-size:22px;display:block}.kpi span{color:var(--mut);font-size:12px}
+label{display:block;color:var(--mut);font-size:14px;margin:16px 0 6px}label b{color:var(--ink);float:right}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.roi{font-size:34px;font-weight:800;color:var(--acc)} .note{color:var(--mut);font-size:13px;line-height:1.55}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--mut);font-size:14px;line-height:1.5}.step b{color:var(--ink);display:block;margin-bottom:4px}
+.foot{margin-top:26px;color:var(--mut);font-size:13px;line-height:1.6}
+textarea{width:100%;min-height:120px;background:#0d1523;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:14px;line-height:1.55}
+</style><meta name="robots" content="noindex,nofollow"></head><body><div class="wrap">
+<span class="badge">LeadInFlash · Live demo · Fictional business</span>
+<h1>A missed call shouldn't mean a <em>lost job.</em></h1>
+<p class="sub">Pick a trade, simulate the call nobody answered, and watch the rescue happen: instant text-back, qualification, a booked slot, and the owner alerted — in under 90 seconds of demo time.</p>
+
+<div class="grid">
+<section class="card"><h2>1 · Choose the business</h2>
+<div class="trades" id="trades"></div>
+<div class="phone"><div class="notch"></div><div id="screen"></div><div class="choices" id="choices"></div></div>
+<p class="note" style="text-align:center;margin-top:12px">You play the customer. Tap the replies you'd actually send.</p>
+</section>
+
+<section>
+<div class="card"><h2>2 · What the system is doing</h2><div class="log" id="log"><span class="t">--:--</span> Waiting for a missed call…</div>
+<div class="kpis"><div class="kpi"><b id="kResp">—</b><span>first response</span></div><div class="kpi"><b id="kStage">Idle</b><span>lead stage</span></div><div class="kpi"><b id="kBook">—</b><span>appointment</span></div></div></div>
+
+<div class="card" style="margin-top:18px"><h2>3 · What missed calls cost you</h2>
+<label>Missed calls per week <b id="vMissed">12</b></label><input type="range" id="rMissed" min="2" max="60" value="12">
+<label>Average job value ($) <b id="vJob">450</b></label><input type="range" id="rJob" min="100" max="5000" step="50" value="450">
+<label>Share rescued &amp; booked (%) <b id="vRate">35</b></label><input type="range" id="rRate" min="5" max="80" value="35">
+<p class="note" style="margin:18px 0 2px">Recoverable revenue, per month</p><div class="roi" id="roi">$0</div>
+<p class="note">Illustrative math only: missed calls × 4.33 weeks × rescue rate × job value. Your real number depends on call volume, ticket size and close rate — that's what the free audit measures.</p></div>
+</section></div>
+
+<div class="steps">
+<div class="step"><b>⚡ 60-second text-back</b>Every missed call gets a personal text before the customer dials your competitor.</div>
+<div class="step"><b>💬 Qualifies for you</b>Job type, urgency, address, photos — collected in the thread, no phone tag.</div>
+<div class="step"><b>📅 Books the slot</b>Real availability offered in-chat; confirmations and reminders automatic.</div>
+<div class="step"><b>🔔 Owner alerted</b>You see the booked job, the transcript and the value — only when it matters.</div>
+</div>
+
+<div class="card" style="margin-top:18px"><h2>For Shabbir · 90-second walkthrough script</h2>
+<textarea id="script" readonly>0:00 "Every week, good businesses lose jobs they never knew they had — the calls that rang out."
+0:10 [Tap Simulate] "Watch what happens 60 seconds after this HVAC call is missed."
+0:25 [Customer replies] "The system texts back instantly, asks the right questions, and collects the job details — no staff involved."
+0:50 [Pick a slot] "It offers real availability and books the appointment right in the thread."
+1:10 [Owner alert] "The owner gets one alert: booked job, transcript, estimated value."
+1:25 "That's Lead Rescue. Want me to run the same test on your number?"</textarea>
+<div class="choices"><button id="copy">Copy script</button><button id="reset">↺ Run it again</button></div></div>
+
+<p class="foot">Honest label: this is a working demonstration with a fictional business and scripted replies — not a client case study, and no real texts are sent. In production the same flow runs on your number, your calendar and your service area, with human handoff whenever a conversation needs a person. Built for LeadInFlash · US service businesses · remote delivery.</p>
+</div>
+<script>
+const TRADES={
+ HVAC:{biz:"Summit Heating & Air",icon:"❄️",job:"AC not cooling",urgent:"It's 91° inside and the AC just stopped blowing cold.",q1:"Sorry we missed you — this is Summit Heating & Air. Is the system not cooling, not heating, or making a noise?",opts:["Not cooling at all","Heating issue"],q2:"Got it. Is this urgent today, or can it wait until tomorrow?",opts2:["Urgent — today please","Tomorrow is fine"],value:"$380–$650 repair"},
+ Plumbing:{biz:"RapidFlow Plumbing",icon:"🔧",job:"Burst pipe",urgent:"Water is coming through the kitchen ceiling!",q1:"Sorry we missed you — this is RapidFlow Plumbing. What's happening: leak, clog, or no water?",opts:["Active leak","Clog / slow drain"],q2:"Understood. Have you shut off the main water valve yet?",opts2:["Yes, it's off","No — tell me how"],value:"$450–$900 repair"},
+ Clinic:{biz:"BrightPath Dental",icon:"🦷",job:"Tooth pain",urgent:"I've had sharp tooth pain since last night.",q1:"Sorry we missed you — this is BrightPath Dental. Is this pain, a broken tooth, or a cleaning?",opts:["Tooth pain","Cleaning / checkup"],q2:"Sorry you're dealing with that. Is there swelling or fever as well?",opts2:["Pain only","Swelling too"],value:"$220–$480 visit"},
+ Remodeling:{biz:"Hartman Remodeling",icon:"🏠",job:"Kitchen remodel quote",urgent:"We want a quote for a kitchen remodel this spring.",q1:"Sorry we missed you — this is Hartman Remodeling. Kitchen, bathroom, or whole-home?",opts:["Kitchen","Bathroom"],q2:"Great. Roughly when are you hoping to start?",opts2:["Within 1–2 months","Just researching"],value:"$18k–$45k project"}};
+let trade="HVAC",t0=null;
+const $=id=>document.getElementById(id);
+function clock(){if(!t0)return"--:--";const s=Math.floor((Date.now()-t0)/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function log(m){const el=$("log");if(el.dataset.on!=="1"){el.innerHTML="";el.dataset.on="1"}el.innerHTML+=`<div><span class="t">${clock()}</span> <b>›</b> ${m}</div>`}
+function msg(txt,cls){$("screen").insertAdjacentHTML("beforeend",`<div class="msg ${cls}">${txt}</div>`)}
+function choices(list,fn){$("choices").innerHTML="";list.forEach(o=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>fn(o);$("choices").appendChild(b)})}
+function idle(){const d=TRADES[trade];$("screen").innerHTML=`<div class="call"><div class="ava">${d.icon}</div><b>${d.biz}</b><span>Customer calling… the crew is on a job.</span></div>`;$("choices").innerHTML="";const b=document.createElement("button");b.className="big";b.textContent="📞 Simulate a missed call";b.onclick=start;$("choices").appendChild(b);
+$("log").innerHTML='<span class="t">--:--</span> Waiting for a missed call…';$("log").dataset.on="";$("kResp").textContent="—";$("kStage").textContent="Idle";$("kBook").textContent="—"}
+function start(){const d=TRADES[trade];t0=Date.now();$("choices").innerHTML="";
+$("screen").innerHTML=`<div class="call"><div class="ava">${d.icon}</div><b>${d.biz}</b><span class="missed">Missed call · just now</span></div><div class="chat" id="chat"></div>`;
+$("screen").querySelector(".chat").id="chat";const scr=$("screen");scr.insertAdjacentHTML("beforeend","");
+log("Missed call detected — no answer in 25s");$("kStage").textContent="Missed";
+setTimeout(()=>{log("Text-back sent automatically");$("kResp").textContent="58s";$("kStage").textContent="Engaged";
+const c=document.createElement("div");c.className="chat";scr.appendChild(c);c.id="chatbox";
+const m=document.createElement("div");m.className="msg them";m.textContent=d.q1;c.appendChild(m);
+choices(d.opts,o=>reply1(o))},1400)}
+function add(txt,cls){const c=$("chatbox");const m=document.createElement("div");m.className="msg "+cls;m.textContent=txt;c.appendChild(m);m.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function reply1(o){const d=TRADES[trade];add(o,"us");log("Customer replied — job type captured");$("choices").innerHTML="";
+setTimeout(()=>{add(d.q2,"them");choices(d.opts2,reply2)},900)}
+function reply2(o){const d=TRADES[trade];add(o,"us");log("Urgency captured — lead qualified");$("kStage").textContent="Qualified";$("choices").innerHTML="";
+setTimeout(()=>{add("Thanks — I can get a tech out. Which slot works best?","them");
+choices(["Today 2:00–4:00 PM","Tomorrow 9:00–11:00 AM"],slot)},900)}
+function slot(o){const d=TRADES[trade];add(o,"us");$("choices").innerHTML="";log("Slot held on the calendar");
+setTimeout(()=>{add(`You're booked for ${o.toLowerCase()}. You'll get a confirmation text and a reminder before we arrive. Anything else?`,"them");
+$("kStage").textContent="Booked ✓";$("kBook").textContent=o.split(" ")[0];log(`Owner alerted: ${d.job} booked · est. ${d.value} · transcript attached`);
+choices(["That's it, thank you!"],()=>{add("That's it, thank you!","us");$("choices").innerHTML="";setTimeout(()=>{add("Anytime — see you then. 👋","them");log("Review request scheduled after the visit")},800)})},1000)}
+Object.keys(TRADES).forEach(k=>{const b=document.createElement("button");b.textContent=TRADES[k].icon+" "+k;if(k===trade)b.className="sel";
+b.onclick=()=>{trade=k;document.querySelectorAll("#trades button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");idle()};$("trades").appendChild(b)});
+function roi(){const m=+$("rMissed").value,j=+$("rJob").value,r=+$("rRate").value;
+$("vMissed").textContent=m;$("vJob").textContent=j.toLocaleString();$("vRate").textContent=r;
+$("roi").textContent="$"+Math.round(m*4.33*(r/100)*j).toLocaleString()}
+["rMissed","rJob","rRate"].forEach(id=>$(id).addEventListener("input",roi));roi();idle();
+$("reset").onclick=idle;
+$("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("script").value);$("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy script",1600)};
+</script></body></html>
